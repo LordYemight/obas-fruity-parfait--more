@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { 
-  Menu, X, Instagram, Phone, Mail, MapPin, 
-  ArrowRight, Sparkles, Leaf, Star, XCircle, 
-  GlassWater, Apple, CalendarCheck, ImageOff 
+import {
+  Menu, X, Instagram, Phone, Mail, MapPin,
+  ArrowRight, Leaf, Star, XCircle,
+  GlassWater, Apple, CalendarCheck, ImageOff
 } from 'lucide-react';
 
 // --- SafeImage Component ---
@@ -145,21 +145,21 @@ export default function Page() {
               ))}
             </div>
             <div className="mt-auto space-y-4">
-               <a href={`https://wa.me/${BRAND.whatsapp}`} className="flex items-center gap-3 text-white/60">
-                 <Phone size={18} className="text-primary" /> {BRAND.whatsapp}
-               </a>
-               <div className="flex gap-4">
-                 <a href={`https://instagram.com/${BRAND.instagram}`} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:bg-primary hover:text-white transition-all">
-                   <Instagram size={20} />
-                 </a>
-               </div>
+              <a href={`https://wa.me/${BRAND.whatsapp}`} className="flex items-center gap-3 text-white/60">
+                <Phone size={18} className="text-primary" /> {BRAND.whatsapp}
+              </a>
+              <div className="flex gap-4">
+                <a href={`https://instagram.com/${BRAND.instagram}`} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:bg-primary hover:text-white transition-all">
+                  <Instagram size={20} />
+                </a>
+              </div>
             </div>
           </div>
         </div>
       )}
 
       {/* Hero Section */}
-      <section 
+      <section
         id="home"
         ref={HeroReveal.ref}
         className="min-h-screen grid md:grid-cols-2 items-center bg-black overflow-hidden pt-20"
@@ -181,11 +181,11 @@ export default function Page() {
           </div>
         </div>
         <div className="relative h-full min-h-[500px] hidden md:block">
-          <SafeImage 
-            src="https://picsum.photos/seed/food0/900/1200" 
-            alt="Delicious Parfait" 
-            fill 
-            className="object-cover" 
+          <SafeImage
+            src="/images/hero_parfait.png"
+            alt="Delicious Parfait"
+            fill
+            className="object-cover"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent" />
@@ -194,7 +194,7 @@ export default function Page() {
       </section>
 
       {/* Features - Grid */}
-      <section 
+      <section
         id="features"
         ref={FeatureReveal.ref}
         className="py-24 px-6 bg-[#0c0c0c]"
@@ -206,8 +206,8 @@ export default function Page() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {FEATURES.map((f, i) => (
-              <div 
-                key={i} 
+              <div
+                key={i}
                 className={`p-10 rounded-3xl bg-white/5 border border-white/10 transition-all duration-700 hover:border-primary/50 group ${FeatureReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
@@ -226,7 +226,7 @@ export default function Page() {
       <section id="about" ref={AboutReveal.ref} className="py-24 bg-black overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
           <div className={`relative aspect-square rounded-3xl overflow-hidden ${AboutReveal.isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'} transition-all duration-1000`}>
-            <SafeImage src="https://picsum.photos/seed/food1/800/800" alt="Fresh ingredients" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-1000" />
+            <SafeImage src="/images/signature_parfait.png" alt="Fresh ingredients" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-1000" />
             <div className="absolute inset-0 bg-primary/20 mix-blend-overlay" />
           </div>
           <div className={`transition-all duration-1000 ${AboutReveal.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`}>
@@ -263,8 +263,8 @@ export default function Page() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {PRODUCTS.map((p, i) => (
-              <div 
-                key={i} 
+              <div
+                key={i}
                 className={`group bg-white/5 border border-white/5 rounded-3xl overflow-hidden hover:bg-white/[0.08] transition-all duration-500 ${MenuReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
                 style={{ transitionDelay: `${i * 100}ms` }}
               >
@@ -291,10 +291,9 @@ export default function Page() {
       {/* Catering Section - Pull Quote style */}
       <section className="py-24 px-8 text-center bg-primary/5 border-y border-primary/20 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-           <SafeImage src="https://picsum.photos/seed/food10/1200/400" alt="Catering" fill className="object-cover" />
+          <SafeImage src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1200&auto=format&fit=crop" alt="Catering" fill className="object-cover" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto">
-          <Sparkles className="text-primary mx-auto mb-6" size={40} />
           <h2 className="text-3xl md:text-5xl font-heading font-black text-white leading-tight mb-8">
             Make your next party a healthy hit! We offer tailored parfait and drink bars for Lagos events.
           </h2>
@@ -311,7 +310,7 @@ export default function Page() {
             <div className={`transition-all duration-1000 ${ContactReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
               <h2 className="text-4xl md:text-6xl font-heading font-black mb-8">Get Your Refreshment Delivered</h2>
               <p className="text-white/50 text-lg mb-12">Whether it's a single parfait or a bulk order for your office, we've got you covered with fresh delivery across Lagos.</p>
-              
+
               <div className="space-y-8">
                 <div className="flex items-start gap-6">
                   <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 text-primary">
@@ -367,7 +366,7 @@ export default function Page() {
               ) : (
                 <div className="bg-white/5 border border-white/10 p-10 rounded-3xl text-center h-full flex flex-col justify-center items-center animate-scaleIn">
                   <div className="w-20 h-20 bg-secondary/20 text-secondary rounded-full flex items-center justify-center mb-6">
-                    <Sparkles size={40} />
+                    <Star size={40} />
                   </div>
                   <h3 className="text-3xl font-bold mb-4">Message Sent!</h3>
                   <p className="text-white/50">Oya, we've received your inquiry. We'll reply you on WhatsApp sharp sharp.</p>
@@ -423,8 +422,8 @@ export default function Page() {
               © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
             </p>
             <div className="flex gap-8">
-               <span className="text-white/10 text-[10px] tracking-widest uppercase font-mono">Lagos Handcrafted</span>
-               <span className="text-white/10 text-[10px] tracking-widest uppercase font-mono">Sharp Delivery</span>
+              <span className="text-white/10 text-[10px] tracking-widest uppercase font-mono">Lagos Handcrafted</span>
+              <span className="text-white/10 text-[10px] tracking-widest uppercase font-mono">Sharp Delivery</span>
             </div>
           </div>
         </div>
